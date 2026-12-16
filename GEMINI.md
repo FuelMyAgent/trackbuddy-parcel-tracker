@@ -9,7 +9,7 @@ This extension tracks parcels and Maersk containers, and finds USPS, UPS and Fed
 - `find-shipping-location`: USPS, UPS and FedEx counters and drop-off points near a US ZIP code.
 - `tracking-cost-estimate`: the Apify cost of a batch before running it.
 
-Every tool call on `package-tracking` starts a paid Actor run on the user's own Apify account. Follow the skill's cost rules: estimate from the price table in its references, ask before large batches, and never quote a cost from a run's usage figures. Wait for each run to finish, account for every requested item, and never invent a result.
+Every tool call on `package-tracking` starts a paid Actor run on the user's own Apify account. Follow the skill's cost rules: estimate from the price table in its references, ask before large batches and before the first location search, and never quote a cost from a run's usage figures. Wait for each run to finish, account for every requested item, and never invent a result.
 
 If the tracking tools are missing, the server is not signed in yet: ask the user to run `/mcp auth package-tracking` and approve Apify's sign-in page in the browser.
 
