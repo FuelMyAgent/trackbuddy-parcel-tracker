@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2 (2026-12-17)
+
+- The repository moved to the FuelMyAgent organization: https://github.com/FuelMyAgent/trackbuddy-parcel-tracker. GitHub redirects the old afzalbuilds address, so existing installs and clones keep working. The install commands in the README now use `FuelMyAgent/trackbuddy-parcel-tracker`. The marketplace name is unchanged, so the install id is still `trackbuddy-parcel-tracker@imzlab`.
+- The author and contact in every manifest are now FuelMyAgent, info@fuelmyagent.com and https://fuelmyagent.com, and the privacy, terms and support links point to fuelmyagent.com.
+
 ## 1.3.1 (2026-12-16)
 
 - The `find-shipping-location` skill now says that the location Actor is published by the plugin's author, who is paid per run, and that the carriers' own location finders are free.

@@ -1,10 +1,10 @@
 {
   "name": "imzlab",
   "owner": {
-    "name": "Imzlab Technologies",
-    "email": "info@imzlab.com"
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com"
   },
-  "description": "Imzlab Technologies plugins for Claude: package tracking.",
+  "description": "FuelMyAgent plugins for Claude: package tracking.",
   "plugins": [
     {
       "name": "trackbuddy-parcel-tracker",

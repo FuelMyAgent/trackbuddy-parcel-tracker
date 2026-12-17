@@ -46,7 +46,7 @@ Not supported: orders bought on Amazon itself (Amazon shows those only in Your O
 
 ## How to set it up
 
-1. Install the plugin from the Claude directory (claude.ai > Customize > Plugins) or in Claude Code with `claude plugin install trackbuddy-parcel-tracker@imzlab` after adding the marketplace `afzalbuilds/trackbuddy-parcel-tracker`.
+1. Install the plugin from the Claude directory (claude.ai > Customize > Plugins) or in Claude Code with `claude plugin install trackbuddy-parcel-tracker@imzlab` after adding the marketplace `FuelMyAgent/trackbuddy-parcel-tracker`.
 2. Open the plugin's **Connectors** tab and connect the **package-tracking** server. It is Apify's official MCP server (`mcp.apify.com`) limited to the plugin's 13 Actors (twelve trackers and the location finder), so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try the tracker without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one Imzlab runs.
 3. Ask Claude to track a number.
 
@@ -78,7 +78,7 @@ Checked on 2026-11-16: the plugin installs, and its skills and server load, in C
 Needs Codex CLI 0.142 or newer (`codex update`). The Codex app uses the same settings, so the plugin appears there too.
 
 ```bash
-codex plugin marketplace add afzalbuilds/trackbuddy-parcel-tracker
+codex plugin marketplace add FuelMyAgent/trackbuddy-parcel-tracker
 ```
 
 ```bash
@@ -94,17 +94,17 @@ The last command opens Apify's sign-in page in your browser. Ask Codex to track 
 ### Gemini CLI
 
 ```bash
-gemini extensions install https://github.com/afzalbuilds/trackbuddy-parcel-tracker
+gemini extensions install https://github.com/FuelMyAgent/trackbuddy-parcel-tracker
 ```
 
 When Gemini CLI first connects to the package-tracking server it opens Apify's sign-in page in your browser; if it does not, run `/mcp auth package-tracking` inside Gemini CLI. The extension adds the skills, the `/track` and `/track-report` commands and the tracking-auditor subagent. Update it later with `gemini extensions update trackbuddy-parcel-tracker`.
 
-Qwen Code installs the same extension: `qwen extensions install afzalbuilds/trackbuddy-parcel-tracker`.
+Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/trackbuddy-parcel-tracker`.
 
 ### GitHub Copilot CLI and VS Code
 
 ```bash
-copilot plugin marketplace add afzalbuilds/trackbuddy-parcel-tracker
+copilot plugin marketplace add FuelMyAgent/trackbuddy-parcel-tracker
 ```
 
 ```bash
@@ -113,12 +113,12 @@ copilot plugin install trackbuddy-parcel-tracker@imzlab
 
 In a Copilot CLI session, run `/mcp auth package-tracking` to sign in to Apify. The plugin adds the skills, the `/track` and `/track-report` commands, the tracking-auditor agent and the package-tracking server.
 
-In VS Code, turn on the `chat.plugins.enabled` setting, run **Chat: Install Plugin from Source** from the Command Palette and enter `afzalbuilds/trackbuddy-parcel-tracker`.
+In VS Code, turn on the `chat.plugins.enabled` setting, run **Chat: Install Plugin from Source** from the Command Palette and enter `FuelMyAgent/trackbuddy-parcel-tracker`.
 
 ### Grok Build
 
 ```bash
-grok plugin install afzalbuilds/trackbuddy-parcel-tracker
+grok plugin install FuelMyAgent/trackbuddy-parcel-tracker
 ```
 
 Grok asks you to confirm that you trust the plugin; its tracking server stays off until you do. Then open `/mcps`, select **package-tracking** and press `i` to sign in to Apify. Ask Grok to track a number.
@@ -134,7 +134,7 @@ On grok.com you can use the trackers today without the skills: open Connectors, 
 Needs Hermes 0.21.6 or newer, which loads Agent Plugins packages (a root `plugin.json`).
 
 ```bash
-hermes plugins install afzalbuilds/trackbuddy-parcel-tracker --no-enable
+hermes plugins install FuelMyAgent/trackbuddy-parcel-tracker --no-enable
 ```
 
 ```bash
@@ -151,14 +151,14 @@ Hermes opens Apify's consent page in your browser. After you allow access it lis
 
 Every lookup is a paid Actor run on your Apify account, so the package marks the server `untrusted`: Hermes asks before each tracking call and refuses them in unattended runs. Your own server entry replaces the package's entry, including that setting; add `trust: untrusted` under `mcp_servers.package-tracking` in `~/.hermes/config.yaml` to keep the prompts.
 
-To install only one skill instead of the whole package: `hermes skills install afzalbuilds/trackbuddy-parcel-tracker/skills/track-package`. The tracking server still has to be added as above.
+To install only one skill instead of the whole package: `hermes skills install FuelMyAgent/trackbuddy-parcel-tracker/skills/track-package`. The tracking server still has to be added as above.
 
 ### OpenCode
 
 OpenCode has no plugin bundle, so the skills, the server and the extras are added separately:
 
 ```bash
-npx skills add afzalbuilds/trackbuddy-parcel-tracker -a opencode -g
+npx skills add FuelMyAgent/trackbuddy-parcel-tracker -a opencode -g
 ```
 
 ```bash
@@ -175,14 +175,14 @@ For the `/track` and `/track-report` commands and the tracking-auditor subagent,
 
 | App | How to install |
 |---|---|
-| Google Antigravity | `agy plugin install https://github.com/afzalbuilds/trackbuddy-parcel-tracker` |
-| Kiro | Powers panel, **Add Custom Power**, **Import power from GitHub**, then `https://github.com/afzalbuilds/trackbuddy-parcel-tracker` |
-| Devin (formerly Windsurf) | `devin plugins install afzalbuilds/trackbuddy-parcel-tracker` |
-| Factory Droid | `droid plugin marketplace add afzalbuilds/trackbuddy-parcel-tracker`, then `droid plugin install trackbuddy-parcel-tracker@imzlab --scope user` |
-| Augment (Auggie CLI) | `auggie plugin marketplace add afzalbuilds/trackbuddy-parcel-tracker`, then enable the plugin in `/plugins` |
-| JetBrains Junie CLI | `/extensions marketplace add afzalbuilds/trackbuddy-parcel-tracker`, then `/extensions install trackbuddy-parcel-tracker` |
+| Google Antigravity | `agy plugin install https://github.com/FuelMyAgent/trackbuddy-parcel-tracker` |
+| Kiro | Powers panel, **Add Custom Power**, **Import power from GitHub**, then `https://github.com/FuelMyAgent/trackbuddy-parcel-tracker` |
+| Devin (formerly Windsurf) | `devin plugins install FuelMyAgent/trackbuddy-parcel-tracker` |
+| Factory Droid | `droid plugin marketplace add FuelMyAgent/trackbuddy-parcel-tracker`, then `droid plugin install trackbuddy-parcel-tracker@imzlab --scope user` |
+| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/trackbuddy-parcel-tracker`, then enable the plugin in `/plugins` |
+| JetBrains Junie CLI | `/extensions marketplace add FuelMyAgent/trackbuddy-parcel-tracker`, then `/extensions install trackbuddy-parcel-tracker` |
 | Mistral Vibe | clone this repository into `~/.vibe/plugins/trackbuddy-parcel-tracker`, run `/reload-plugins`, then `/mcp login package-tracking` |
-| Cline, Kilo Code, Amp, Goose and other agents that read Agent Skills | `npx skills add afzalbuilds/trackbuddy-parcel-tracker` installs the skills; then add the server URL below as a remote MCP server with OAuth in that app |
+| Cline, Kilo Code, Amp, Goose and other agents that read Agent Skills | `npx skills add FuelMyAgent/trackbuddy-parcel-tracker` installs the skills; then add the server URL below as a remote MCP server with OAuth in that app |
 
 ### Tracking server URL
 
@@ -224,7 +224,7 @@ Before any batch over 10 numbers, Claude tells you the estimated cost and asks b
 - Results are stored in your Apify account's datasets for your plan's retention period, where you can download them as CSV, Excel or JSON. The plugin stores nothing itself and sends nothing to any other service.
 - Tracking records can include delivery addresses and recipient names shown on the carrier's public page. Treat them as personal data.
 - You authorize Apify through OAuth in the plugin's Connectors tab. The plugin itself holds no Apify account details.
-- Full policy: https://imzlab.com/privacy#package-tracker. Terms: https://imzlab.com/terms#package-tracker. Support: https://imzlab.com/support#package-tracker
+- Full policy: https://fuelmyagent.com/privacy#package-tracker. Terms: https://fuelmyagent.com/terms#plugins. Support: https://fuelmyagent.com/support#package-tracker
 
 ## Frequently asked questions
 
@@ -269,6 +269,6 @@ Codex and Hermes Agent load the skills and the package-tracking server only; the
 
 ## Source and support
 
-Source: https://github.com/afzalbuilds/trackbuddy-parcel-tracker. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/afzalbuilds/trackbuddy-parcel-tracker/issues. The Actors are published on Apify Store by Imzlab Technologies under the `muhammadafzal` account.
+Source: https://github.com/FuelMyAgent/trackbuddy-parcel-tracker. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/trackbuddy-parcel-tracker/issues. The Actors are published on Apify Store under the `muhammadafzal` account.
 
 Last verified: 2026-12-11 for Actor prices, limits and fields, against the live Apify listings. Host apps were last checked on 2026-11-16: live lookups tested in Claude and Hermes Agent 0.23.1; install and loading checked in Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112 and OpenCode 1.18.27; Grok Build's plugin validator passes.
