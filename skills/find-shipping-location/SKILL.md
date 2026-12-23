@@ -5,7 +5,7 @@ description: Find USPS, UPS and FedEx locations near a US ZIP code, with address
 
 # Find a shipping location
 
-You find carrier locations by running the `shipping-location-finder` Actor on Apify through the **package-tracking** MCP server (some apps call it a connector). The Actor is published by this plugin's author, Imzlab Technologies (Apify user `muhammadafzal`), who is paid for every run, and each run is billed to the user's own Apify account. It is not a USPS, UPS or FedEx service, and the carriers' own location finders on their websites are free. The tool name contains the Actor slug, `muhammadafzal--shipping-location-finder`, possibly with a server prefix, underscores in place of hyphens, or shortened with a suffix. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`.
+You find carrier locations by running the `shipping-location-finder` Actor on Apify through the **package-tracking** MCP server (some apps call it a connector). The Actor is published by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run, and each run is billed to the user's own Apify account. It is not a USPS, UPS or FedEx service, and the carriers' own location finders on their websites are free. The tool name contains the Actor slug, `muhammadafzal--shipping-location-finder`, possibly with a server prefix, underscores in place of hyphens, or shortened with a suffix. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`.
 
 Read the "Shipping locations" section of `../track-package/references/actor-contracts.md` before the first call. The Actor covers the United States only and lists locations; tracking a parcel belongs to the `track-package` skill.
 
