@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.5 (2026-12-24)
+
+- FedEx numbers now go to 17TRACK. FedEx refuses almost every automated lookup on its own tracking page at the moment, so the FedEx tracker found nothing and still cost its USD 0.005 start fee. On 2026-12-24 it answered 1 lookup out of 13, and 17TRACK returned a real delivered FedEx parcel in 6 lookups out of 6.
+- A FedEx package costs USD 0.012 instead of USD 0.020, with 10 numbers per run instead of 30. You get the status, the last scan with time and place, and the origin and destination country. 17TRACK does not give the FedEx service name, the ship date or the cities.
+- FedEx door tags are no longer looked up. For those, and for a FedEx number 17TRACK does not find, you get the link to FedEx's own page.
+- FedEx International Connect numbers (`KOT…`, `PRO…`) still go to the multi-carrier tracker.
+- The FedEx tracker stays in the connection, so nobody has to connect again. The skills run it only if you ask for it.
+
 ## 1.3.4 (2026-12-24)
 
 - 17TRACK lookups now cost USD 0.012 per package on every Apify plan. They cost USD 0.039 on the free plan before. The start fee is still USD 0.005 per run, so 10 packages come to about USD 0.125 instead of USD 0.395. The price table and the estimates use the new price, and so does the n8n README.

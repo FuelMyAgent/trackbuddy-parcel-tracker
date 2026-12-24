@@ -4,7 +4,7 @@ Normalize first: trim, remove inner spaces and hyphens, uppercase. Then test the
 
 | # | Pattern (regex) | Carrier | Actor | Notes |
 |---|---|---|---|---|
-| 1 | `^(KOT\|PRO)\d{4}[A-Z]{2}\d{11}$` | FedEx International Connect | multi-carrier-package-tracking (`carrier: "FedEx"`) | the FedEx Actor cannot track FIC numbers |
+| 1 | `^(KOT\|PRO)\d{4}[A-Z]{2}\d{11}$` | FedEx International Connect | multi-carrier-package-tracking (`carrier: "FedEx"`) | the only Actor that tracks these numbers |
 | 2 | `^1Z[A-Z0-9]{16}$` | UPS | ups-package-tracking-scraper | |
 | 3 | `^TB[ACM]\d{12}$` | Amazon Shipping / Amazon Logistics (TBA US, TBC Canada, TBM Mexico) | amazon-shipping-tracking-scraper | works for Amazon Shipping and Multi-Channel Fulfillment parcels; orders bought on Amazon itself come back `NOT_FOUND` (free) and are only visible in Your Orders |
 | 4 | `^UK\d{10}$` | Amazon Shipping UK | amazon-shipping-tracking-scraper | |
@@ -12,10 +12,10 @@ Normalize first: trim, remove inner spaces and hyphens, uppercase. Then test the
 | 6 | `^SPX(PH\|MY\|ID\|VN\|SG)[A-Z0-9]{8,}$` or `^(PH\|MY\|BR)\d{10,}[A-Z0-9]?$` | SPX Express (Shopee Express) | spx-express-package-tracking-scraper (`country: "auto"`) | `SPXTH…` (Thailand) and Taiwan numbers are not supported by this Actor; send those to 17TRACK |
 | 7 | `^(MAEU\|MSKU\|MRKU\|MRSU\|MNBU)\d{7}$` | Maersk container | maersk-container-tracking-scraper | see "Ocean freight" below for other container prefixes and bills of lading |
 | 8 | `^T\d{10}$` | UPS freight or Mail Innovations reference | ups-package-tracking-scraper | rare; confirm with the user |
-| 9 | `^DT\d{12}$` | FedEx door tag | fedex-package-tracking-scraper | strip the DT prefix only if FedEx rejects it |
-| 10 | `^\d{12}$` | FedEx (default) or UPS InfoNotice | fedex-package-tracking-scraper | if the user says "InfoNotice" or "UPS", use the UPS Actor |
-| 11 | `^\d{15}$` | FedEx | fedex-package-tracking-scraper | |
-| 12 | `^96\d{18,20}$` | FedEx SmartPost / Ground Economy | fedex-package-tracking-scraper | 20 or 22 digits starting 96 |
+| 9 | `^DT\d{12}$` | FedEx door tag | none at the moment | give the user FedEx's own page, see "FedEx: which Actor" below |
+| 10 | `^\d{12}$` | FedEx (default) or UPS InfoNotice | 17track-package-tracking-scraper (`carrier: 100003`) | if the user says "InfoNotice" or "UPS", use the UPS Actor |
+| 11 | `^\d{15}$` | FedEx | 17track-package-tracking-scraper (`carrier: 100003`) | |
+| 12 | `^96\d{18,20}$` | FedEx SmartPost / Ground Economy | 17track-package-tracking-scraper (`carrier: 100003`) | 20 or 22 digits starting 96 |
 | 13 | `^(92\|93\|94\|95\|82)\d{18,22}$` | USPS (also UPS Mail Innovations, DHL eCommerce last mile) | 17track-package-tracking-scraper (`carrier: 0`) | fallback: multi-carrier with `carrier: "USPS"`, see below |
 | 14 | `^[A-Z]{2}\d{9}US$` | USPS international | 17track-package-tracking-scraper | |
 | 15 | `^\d{26}$` | USPS | 17track-package-tracking-scraper | |
@@ -31,7 +31,7 @@ Normalize first: trim, remove inner spaces and hyphens, uppercase. Then test the
 | 25 | `^M[PSX]\d{10}$` | Aramex Australia (`MP` parcel, `MS` satchel) or Aramex New Zealand (`MX`), formerly Fastway | aramex-australia-nz-tracking-scraper (`country: "auto"`) | a label with no scans is not charged |
 | 26 | anything else, 4 to 80 alphanumerics | unknown | 17track-package-tracking-scraper (`carrier: 0`, auto-detect) | an 11-digit number may be an Aramex shipment: use the Aramex Actor when the user names Aramex, otherwise let 17TRACK detect it. If 17TRACK reports "cannot auto-detect", ask the user for the carrier and rerun with its 17TRACK carrier code |
 
-When the user explicitly names the carrier, route to that carrier's Actor even if the format does not match, except: standard FedEx never goes to multi-carrier, and FedEx International Connect never goes to the FedEx Actor. Words that name a carrier: "Amazon", "TBA", "MCF" → Amazon Shipping; "GOFO", "Cirro" → GOFO; "SPX", "Shopee", "Shopee Express" → SPX Express; "Maersk", "container", "bill of lading", "B/L", "booking" → Maersk; "Aramex", "AWB" with Aramex → Aramex; "Fastway", "Aramex Australia", "Aramex New Zealand", or Aramex with an Australian or New Zealand address → Aramex Australia and New Zealand; "TCS", "Leopards", "M&P", "Trax", "Blue-Ex", "PostEx", "Call Courier", "Pakistan Post", "DEX", "Daraz", "Speedaf", or a "CN" (consignment number) from a Pakistani shop → Pakistan couriers.
+When the user explicitly names the carrier, route to that carrier's Actor even if the format does not match, except for FedEx: standard FedEx goes to 17TRACK with `carrier: 100003`, never to multi-carrier, and `KOT…` and `PRO…` numbers go to multi-carrier only. Words that name a carrier: "Amazon", "TBA", "MCF" → Amazon Shipping; "GOFO", "Cirro" → GOFO; "SPX", "Shopee", "Shopee Express" → SPX Express; "Maersk", "container", "bill of lading", "B/L", "booking" → Maersk; "Aramex", "AWB" with Aramex → Aramex; "Fastway", "Aramex Australia", "Aramex New Zealand", or Aramex with an Australian or New Zealand address → Aramex Australia and New Zealand; "TCS", "Leopards", "M&P", "Trax", "Blue-Ex", "PostEx", "Call Courier", "Pakistan Post", "DEX", "Daraz", "Speedaf", or a "CN" (consignment number) from a Pakistani shop → Pakistan couriers.
 
 ## Ocean freight (Maersk)
 
@@ -42,6 +42,17 @@ The Maersk Actor is the only ocean-freight tracker in this plugin. It accepts:
 - **7-digit reference numbers**, only when the user says it is a Maersk reference.
 
 A container number with a non-Maersk prefix and no mention of Maersk (rule 23): tell the user it looks like an ocean container, that only Maersk shipments can be tracked here, and offer to try it on Maersk. Do not send containers of MSC, CMA CGM, Hapag-Lloyd, COSCO, ONE, Evergreen or other lines unless the user asks to try; a miss costs nothing but takes about 3 minutes to confirm.
+
+## FedEx: which Actor
+
+| Situation | Actor | Why |
+|---|---|---|
+| default for FedEx numbers (12 or 15 digits, or 96…) | 17track-package-tracking-scraper with `carrier: 100003`, up to 10 FedEx numbers per run and no other carrier in it | USD 0.012. On 24 December 2026 it returned a real delivered FedEx parcel in 6 of 6 lookups |
+| `KOT…` and `PRO…` numbers (FedEx International Connect) | multi-carrier-package-tracking with `carrier: "FedEx"` | the only Actor that tracks them, USD 0.040 |
+| door tags (`DT` and 12 digits), and numbers 17TRACK does not find | none: give `https://www.fedex.com/fedextrack/?trknbr=<number>` | FedEx's own page is free |
+| the user insists on FedEx's own data | fedex-package-tracking-scraper | say first that FedEx refuses this Actor at the moment (it answered 1 of 13 lookups on 24 December 2026) and that a run costs the USD 0.005 start fee even when it finds nothing |
+
+17TRACK gives the FedEx status, the time and place of the last scan, and the origin and destination country. It does not give the FedEx service name, the ship date or the cities the parcel left from and goes to. For an older parcel the scan list can hold only the last scan. Say so when the user asks for the full FedEx history.
 
 ## USPS: which Actor
 
@@ -72,4 +83,4 @@ Leave `courier` at `auto` for a mixed list; the Actor reads each number's shape 
 
 Codes confirmed in the Actor's input schema: FedEx `100003`, DHL Paket `7041`. For any other carrier, ask the user to look up the numeric code on 17TRACK's carrier list (https://www.17track.net/en/carriers) and send it as `carrier`. One code applies to the whole run, so group numbers by carrier before using a code. Auto-detect (`carrier: 0`) handles the large majority of postal and e-commerce numbers and already retries the two most likely carriers for an ambiguous number, so only fall back to a code when the Actor reports that it cannot auto-detect.
 
-17TRACK also aggregates many carriers that have a dedicated Actor here (GOFO, SPX, UPS, FedEx, DHL, Aramex). Prefer the dedicated Actor, which is more detailed, and use 17TRACK as the second try when the dedicated Actor reports the number as blocked or unsupported. The dedicated Actor is also cheaper for GOFO, SPX and Aramex. For DHL, FedEx and UPS it costs more per record than 17TRACK (USD 0.020 to 0.030 against USD 0.012), so when the user asks for the lowest cost, offer 17TRACK for those numbers and say what they give up: 17TRACK returns countries instead of origin and destination places, its delivery estimate is often empty, and it takes 10 numbers per run.
+17TRACK also aggregates many carriers that have a dedicated Actor here (GOFO, SPX, UPS, DHL, Aramex). Except for FedEx, prefer the dedicated Actor, which is more detailed, and use 17TRACK as the second try when the dedicated Actor reports the number as blocked or unsupported. The dedicated Actor is also cheaper for GOFO, SPX and Aramex. For DHL and UPS it costs more per record than 17TRACK (USD 0.020 and 0.030 against USD 0.012), so when the user asks for the lowest cost, offer 17TRACK for those numbers and say what they give up: 17TRACK returns countries instead of origin and destination places, its delivery estimate is often empty, and it takes 10 numbers per run.

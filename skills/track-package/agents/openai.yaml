@@ -3,7 +3,7 @@ interface:
   display_name: "Track Package"
   short_description: "Status, ETA and scan history for any tracking number"
   brand_color: "#004848"
-  default_prompt: "Use $track-package to track 1Z999AA10123456784 and 794644790138."
+  default_prompt: "Use $track-package to track 1Z999AA10123456784."
 
 dependencies:
   tools:
