@@ -8,7 +8,7 @@ Normalize first: trim, remove inner spaces and hyphens, uppercase. Then test the
 | 2 | `^1Z[A-Z0-9]{16}$` | UPS | ups-package-tracking-scraper | |
 | 3 | `^TB[ACM]\d{12}$` | Amazon Shipping / Amazon Logistics (TBA US, TBC Canada, TBM Mexico) | amazon-shipping-tracking-scraper | works for Amazon Shipping and Multi-Channel Fulfillment parcels; orders bought on Amazon itself come back `NOT_FOUND` (free) and are only visible in Your Orders |
 | 4 | `^UK\d{10}$` | Amazon Shipping UK | amazon-shipping-tracking-scraper | |
-| 5 | `^GF[A-Z]{2}\d{10,}$` or `^CR\d{12}$` | GOFO / GOFO Express (formerly Cirro) | gofo-package-tracking-scraper | `GFUS…` is the waybill, `CR…` the reference for the same parcel |
+| 5 | `^GF[A-Z]{2}\d{10,}$` or `^CR\d{12}$` | GOFO / GOFO Express (GOFO bought Cirro's parcel business) | gofo-package-tracking-scraper | `GFUS…` is the waybill, `CR…` the reference for the same parcel |
 | 6 | `^SPX(PH\|MY\|ID\|VN\|SG)[A-Z0-9]{8,}$` or `^(PH\|MY\|BR)\d{10,}[A-Z0-9]?$` | SPX Express (Shopee Express) | spx-express-package-tracking-scraper (`country: "auto"`) | `SPXTH…` (Thailand) and Taiwan numbers are not supported by this Actor; send those to 17TRACK |
 | 7 | `^(MAEU\|MSKU\|MRKU\|MRSU\|MNBU)\d{7}$` | Maersk container | maersk-container-tracking-scraper | see "Ocean freight" below for other container prefixes and bills of lading |
 | 8 | `^T\d{10}$` | UPS freight or Mail Innovations reference | ups-package-tracking-scraper | rare; confirm with the user |

@@ -16,7 +16,7 @@ Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOpt
 | `17track-package-tracking-scraper` | FedEx, USPS and 1,000+ postal and cross-border carriers | 10 | USD 0.012 | USD 0.005 | `OUTPUT` |
 | `multi-carrier-package-tracking` | FedEx International Connect, USPS (best effort), UPS status only | 25 | USD 0.040 | USD 0.005 | `OUTPUT` |
 | `amazon-shipping-tracking-scraper` | Amazon Shipping and Multi-Channel Fulfillment (TBA, UK and more) | 200 | USD 0.015 | USD 0.005 | `OUTPUT` |
-| `gofo-package-tracking-scraper` | GOFO and GOFO Express (formerly Cirro) | 1,000 | USD 0.010 | USD 0.005 | `OUTPUT` |
+| `gofo-package-tracking-scraper` | GOFO and GOFO Express (GOFO bought Cirro's parcel business) | 1,000 | USD 0.010 | USD 0.005 | `OUTPUT` |
 | `spx-express-package-tracking-scraper` | SPX Express (Shopee Express) in PH, MY, ID, VN, SG, BR | 500 | USD 0.005 | USD 0.005 | `OUTPUT` |
 | `maersk-container-tracking-scraper` | Maersk containers, bills of lading, bookings | 100 (see section) | USD 0.008 | USD 0.005 | `OUTPUT` |
 | `aramex-tracking-scraper` | Aramex shipments (AWB numbers) outside Australia and New Zealand | 1,000 | USD 0.010 | USD 0.005 | `OUTPUT` |
@@ -194,7 +194,7 @@ Data-quality rules: Amazon serves scan history for 45 days. A `HISTORY_EXPIRED` 
 
 Price: USD 0.010 per shipment found (GOLD 0.008), start USD 0.005. Max 1,000 numbers per run; GOFO answers 100 numbers per request, so 100 numbers take a few seconds. Default run timeout 90 s; set `callOptions.timeout` to 300 for more than 500 numbers.
 
-Tracks GOFO and GOFO Express parcels (GOFO was formerly Cirro). Accepts waybill numbers (`GFUS…`) and the `CR…` reference number GOFO lists for the same parcel. Numbers that belong to GOFO's Canada, France, Netherlands, Italy or Spain sites are followed there automatically.
+Tracks GOFO and GOFO Express parcels (GOFO bought Cirro's parcel business). Accepts waybill numbers (`GFUS…`) and the `CR…` reference number GOFO lists for the same parcel. Numbers that belong to GOFO's Canada, France, Netherlands, Italy or Spain sites are followed there automatically.
 
 Input:
 ```json

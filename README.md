@@ -32,7 +32,7 @@ Claude detects the carrier from the number format, picks the right tracker, wait
 | UPS (1Z numbers, InfoNotice) | UPS Package Tracking Scraper | 25 | status, ship date, service, destination, estimated delivery, dated scan history, delivered-to and received-by |
 | FedEx International Connect (`KOT…`, `PRO…`), USPS direct from usps.com as a fallback | Multi-Carrier Package Tracking | 25 | normalized status, origin, destination, scan events |
 | Amazon Shipping and Amazon Multi-Channel Fulfillment (TBA, TBC, TBM, UK numbers) | Amazon Shipping Tracking Scraper | 200 | status, expected and actual delivery time, shipper, last-mile carrier, last location, scan history (45 days) |
-| GOFO and GOFO Express (formerly Cirro) | GOFO Tracking Scraper | 1,000 | status, delivery time, estimated delivery, transit days, last scan, full scan history |
+| GOFO and GOFO Express (GOFO bought Cirro's parcel business) | GOFO Tracking Scraper | 1,000 | status, delivery time, estimated delivery, transit days, last scan, full scan history |
 | SPX Express / Shopee Express (Philippines, Malaysia, Indonesia, Vietnam, Singapore, Brazil) | SPX Tracking Scraper | 500 | status, delivery time, transit days, failed-attempt count and reason, hub events in English |
 | Maersk containers, bills of lading and bookings | Maersk Container Tracking | 100 | latest event, vessel and voyage, next planned event, route, arrival date (ETA), every container on a B/L |
 | Aramex shipments (AWB numbers) outside Australia and New Zealand | Aramex Tracking Scraper | 1,000 | status, delivery time, last scan, origin and destination, pieces and weight, full scan history |

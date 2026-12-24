@@ -7,6 +7,7 @@
 - FedEx door tags are no longer looked up. For those, and for a FedEx number 17TRACK does not find, you get the link to FedEx's own page.
 - FedEx International Connect numbers (`KOT…`, `PRO…`) still go to the multi-carrier tracker.
 - The FedEx tracker stays in the connection, so nobody has to connect again. The skills run it only if you ask for it.
+- The texts no longer say that GOFO was formerly Cirro. GOFO bought Cirro's parcel business.
 
 ## 1.3.4 (2026-12-24)
 
