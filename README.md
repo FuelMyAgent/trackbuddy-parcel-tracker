@@ -204,14 +204,14 @@ Two ready-made n8n workflows use the same tracking Actors: a form that tracks on
 
 ## Pricing
 
-The plugin itself is free. Each tracked record is billed by Apify on your account at the Actor's pay-per-event price. Prices below are the Apify Store prices on the FREE tier as of 2026-12-11. Paid Apify plans get a discount, and blocked or not-found numbers are never charged as records.
+The plugin itself is free. Each tracked record is billed by Apify on your account at the Actor's pay-per-event price. Prices below are the Apify Store prices on the FREE tier as of 2026-12-24. Paid Apify plans get a discount on every tracker except 17TRACK, which costs the same on all plans, and blocked or not-found numbers are never charged as records.
 
 | Tracker | Per tracked record | Per run start | 10 records cost |
 |---|---|---|---|
 | DHL | USD 0.020 | USD 0.00005 | USD 0.20 |
 | FedEx | USD 0.020 | USD 0.005 | USD 0.205 |
 | UPS | USD 0.030 | USD 0.005 | USD 0.305 |
-| 17TRACK (USPS, China Post, YunExpress and others) | USD 0.039 | USD 0.005 | USD 0.395 |
+| 17TRACK (USPS, China Post, YunExpress and others) | USD 0.012 | USD 0.005 | USD 0.125 |
 | Multi-carrier (FedEx International Connect, USPS fallback) | USD 0.040 | USD 0.005 | USD 0.405 |
 | Amazon Shipping | USD 0.015 | USD 0.005 | USD 0.155 |
 | GOFO | USD 0.010 | USD 0.005 | USD 0.105 |
@@ -277,4 +277,4 @@ Codex and Hermes Agent load the skills and the package-tracking server only; the
 
 Source: https://github.com/FuelMyAgent/trackbuddy-parcel-tracker. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/trackbuddy-parcel-tracker/issues. The Actors are published on Apify Store under the `muhammadafzal` account.
 
-Last verified: 2026-12-11 for Actor prices, limits and fields, against the live Apify listings. Host apps were last checked on 2026-11-16: live lookups tested in Claude and Hermes Agent 0.23.1; install and loading checked in Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112 and OpenCode 1.18.27; Grok Build's plugin validator passes.
+Last verified: 2026-12-24 for Actor prices and 2026-12-11 for limits and fields, against the live Apify listings. Host apps were last checked on 2026-11-16: live lookups tested in Claude and Hermes Agent 0.23.1; install and loading checked in Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112 and OpenCode 1.18.27; Grok Build's plugin validator passes.

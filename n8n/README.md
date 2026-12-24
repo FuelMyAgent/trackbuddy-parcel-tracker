@@ -26,7 +26,7 @@ Fill in `Tracking number` only. Rows whose `Status` is `delivered` are skipped o
 
 ## Cost
 
-About USD 0.039 per package found plus USD 0.005 per run, billed by Apify to your own account. Numbers that are not found are not charged. The form workflow caps one run at USD 0.10 and the bulk workflow caps each batch of 10 at USD 0.50.
+About USD 0.012 per package found plus USD 0.005 per run, billed by Apify to your own account. Numbers that are not found are not charged. The form workflow caps one run at USD 0.10 and the bulk workflow caps each batch of 10 at USD 0.50.
 
 ## What was tested
 

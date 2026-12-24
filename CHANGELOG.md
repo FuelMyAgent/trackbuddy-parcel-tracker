@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.4 (2026-12-24)
+
+- 17TRACK lookups now cost USD 0.012 per package on every Apify plan. They cost USD 0.039 on the free plan before. The start fee is still USD 0.005 per run, so 10 packages come to about USD 0.125 instead of USD 0.395. The price table and the estimates use the new price, and so does the n8n README.
+- The cost advice is corrected to match: 17TRACK now costs less per package than the DHL, FedEx and UPS trackers. Those numbers still go to their own tracker by default, because it returns more detail, and the cost estimate gives both prices when you ask for the cheapest option.
+- Every other price was read again on Apify on 2026-12-24 and has not changed.
+
 ## 1.3.3 (2026-12-23)
 
 - Every FuelMyAgent plugin now installs from one marketplace, `FuelMyAgent/fuelmyagent`. In Claude Code it takes one command: `claude plugin install trackbuddy-parcel-tracker --marketplace FuelMyAgent/fuelmyagent`. The README has the new steps for the Claude app (a link opens it with the marketplace filled in), Codex, GitHub Copilot CLI, Factory Droid and Augment too. A plugin installed as `trackbuddy-parcel-tracker@imzlab` keeps working and updating. To switch, first run `claude plugin marketplace remove imzlab`, which removes that copy, and then the new command. The server may ask you to sign in to Apify again.

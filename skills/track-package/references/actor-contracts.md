@@ -1,6 +1,6 @@
 # Actor contracts
 
-Verified against the live Actors on 2026-12-11. Prices are Apify Store pay-per-event prices on the FREE tier; paid Apify plans pay less, down to the GOLD price shown with each Actor (15 to 27 percent lower). Only charged records are billed; every run also charges one start event per started GB of memory.
+Verified against the live Actors on 2026-12-11, prices again on 2026-12-24. Prices are Apify Store pay-per-event prices on the FREE tier; paid Apify plans pay less, down to the GOLD price shown with each Actor (15 to 27 percent lower), except 17TRACK, which costs the same on every plan. Only charged records are billed; every run also charges one start event per started GB of memory.
 
 All Actors belong to Apify user `muhammadafzal`. On the package-tracking MCP server, the tool name is the Actor ID with `/` replaced by `--`, for example `muhammadafzal--dhl-package-tracking-scraper`. Some apps add a server prefix, turn hyphens into underscores, or shorten a long name and add a suffix; match on the start of the Actor slug. Each tool returns the run (`runId`, `status`, `storages.datasets.default.id`, `storages.keyValueStores.default.id`), not the rows. If a tool response already includes dataset items, use them; otherwise fetch them with `get-dataset-items`.
 
@@ -13,7 +13,7 @@ Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOpt
 | `dhl-package-tracking-scraper` | DHL Express, Parcel, eCommerce | 10 | USD 0.020 | USD 0.00005 | `SUMMARY` |
 | `fedex-package-tracking-scraper` | FedEx | 30 | USD 0.020 | USD 0.005 | `SUMMARY` |
 | `ups-package-tracking-scraper` | UPS | 25 | USD 0.030 | USD 0.005 | `OUTPUT` |
-| `17track-package-tracking-scraper` | USPS and 1,000+ postal and cross-border carriers | 10 | USD 0.039 | USD 0.005 | `OUTPUT` |
+| `17track-package-tracking-scraper` | USPS and 1,000+ postal and cross-border carriers | 10 | USD 0.012 | USD 0.005 | `OUTPUT` |
 | `multi-carrier-package-tracking` | FedEx International Connect, USPS (best effort), UPS status only | 25 | USD 0.040 | USD 0.005 | `OUTPUT` |
 | `amazon-shipping-tracking-scraper` | Amazon Shipping and Multi-Channel Fulfillment (TBA, UK and more) | 200 | USD 0.015 | USD 0.005 | `OUTPUT` |
 | `gofo-package-tracking-scraper` | GOFO and GOFO Express (formerly Cirro) | 1,000 | USD 0.010 | USD 0.005 | `OUTPUT` |
@@ -108,7 +108,7 @@ Data-quality rule: when `statusText` is `No Information Available` but `delivere
 
 ## 17TRACK: `17track-package-tracking-scraper`
 
-Price: USD 0.039 per record (GOLD 0.0312), start USD 0.005. Max 10 numbers per run. Hard 120 s work budget per run; a batch of 10 may stop early with `stopReason: runtime_limit` and the rest `skipped` (rerun them).
+Price: USD 0.012 per record on every Apify plan, start USD 0.005. Max 10 numbers per run. Hard 120 s work budget per run; a batch of 10 may stop early with `stopReason: runtime_limit` and the rest `skipped` (rerun them).
 
 Input:
 ```json
@@ -363,6 +363,6 @@ Behaviour: USPS rows carry weekly hours per service (lobby, retail window, last 
 
 cost = runs × start fee + charged records × per-record price.
 
-Examples on the FREE tier: 1 UPS number ≈ USD 0.035; 10 DHL numbers ≈ USD 0.20; 30 FedEx numbers ≈ USD 0.605; 25 UPS numbers ≈ USD 0.755; 10 17TRACK numbers ≈ USD 0.395; 100 Amazon Shipping packages ≈ USD 1.505; 500 GOFO shipments ≈ USD 5.005; 500 SPX parcels ≈ USD 2.505; 20 Maersk containers ≈ USD 0.165; 200 Aramex shipments ≈ USD 2.005; 300 Pakistani courier parcels ≈ USD 0.905; 10 shipping locations ≈ USD 0.66; 100 mixed numbers (40 FedEx, 30 UPS, 20 DHL, 10 USPS via 17TRACK) ≈ USD 0.805 + 0.905 + 0.40 + 0.395 ≈ USD 2.51.
+Examples on the FREE tier: 1 UPS number ≈ USD 0.035; 10 DHL numbers ≈ USD 0.20; 30 FedEx numbers ≈ USD 0.605; 25 UPS numbers ≈ USD 0.755; 10 17TRACK numbers ≈ USD 0.125; 100 Amazon Shipping packages ≈ USD 1.505; 500 GOFO shipments ≈ USD 5.005; 500 SPX parcels ≈ USD 2.505; 20 Maersk containers ≈ USD 0.165; 200 Aramex shipments ≈ USD 2.005; 300 Pakistani courier parcels ≈ USD 0.905; 10 shipping locations ≈ USD 0.66; 100 mixed numbers (40 FedEx, 30 UPS, 20 DHL, 10 USPS via 17TRACK) ≈ USD 0.805 + 0.905 + 0.40 + 0.125 ≈ USD 2.24.
 
 Quote costs as "about", because not-found numbers are not charged and the user's Apify plan tier may be discounted. Always compute the figure from the prices in this file. A run response can include usage or cost fields (for example `usageTotalUsd`); those are Apify's internal platform usage and are far lower than the billed price, so never report them as the cost.

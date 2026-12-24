@@ -47,7 +47,7 @@ A container number with a non-Maersk prefix and no mention of Maersk (rule 23): 
 
 | Situation | Actor | Why |
 |---|---|---|
-| default for USPS numbers | 17track-package-tracking-scraper | dependable, USD 0.039 |
+| default for USPS numbers | 17track-package-tracking-scraper | dependable, USD 0.012 |
 | 17TRACK blocked the number, or its event list is garbled and the user wants the full scan history | multi-carrier-package-tracking with `carrier: "USPS"`, at most 3 numbers per run | reads USPS's own page with the scan history (USD 0.040), but USPS holds some automated lookups; blocked numbers are free |
 
 ## UPS: one Actor
@@ -72,4 +72,4 @@ Leave `courier` at `auto` for a mixed list; the Actor reads each number's shape 
 
 Codes confirmed in the Actor's input schema: FedEx `100003`, DHL Paket `7041`. For any other carrier, ask the user to look up the numeric code on 17TRACK's carrier list (https://www.17track.net/en/carriers) and send it as `carrier`. One code applies to the whole run, so group numbers by carrier before using a code. Auto-detect (`carrier: 0`) handles the large majority of postal and e-commerce numbers and already retries the two most likely carriers for an ambiguous number, so only fall back to a code when the Actor reports that it cannot auto-detect.
 
-17TRACK also aggregates many carriers that have a dedicated Actor here (GOFO, SPX, UPS, FedEx, DHL, Aramex). Prefer the dedicated Actor, which is cheaper and more detailed, and use 17TRACK as the second try when the dedicated Actor reports the number as blocked or unsupported.
+17TRACK also aggregates many carriers that have a dedicated Actor here (GOFO, SPX, UPS, FedEx, DHL, Aramex). Prefer the dedicated Actor, which is more detailed, and use 17TRACK as the second try when the dedicated Actor reports the number as blocked or unsupported. The dedicated Actor is also cheaper for GOFO, SPX and Aramex. For DHL, FedEx and UPS it costs more per record than 17TRACK (USD 0.020 to 0.030 against USD 0.012), so when the user asks for the lowest cost, offer 17TRACK for those numbers and say what they give up: 17TRACK returns countries instead of origin and destination places, its delivery estimate is often empty, and it takes 10 numbers per run.
