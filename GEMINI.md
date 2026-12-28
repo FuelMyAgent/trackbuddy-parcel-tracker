@@ -1,4 +1,4 @@
-# Package Tracker: DHL, FedEx, UPS, USPS & 17TRACK
+# Package Tracker: DHL, FedEx, UPS & 17TRACK
 
 This extension tracks parcels and Maersk containers, and finds USPS, UPS and FedEx locations near a US ZIP code, with FuelMyAgent's Actors on Apify, through the `package-tracking` MCP server. The full instructions live in the extension's skills. Activate the matching skill before you call any of the server's tools:
 

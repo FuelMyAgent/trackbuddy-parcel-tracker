@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.7 (2026-12-28)
+
+- USPS is no longer listed as a carrier this plugin tracks. USPS turns automated lookups away on its own tracking page, and 17TRACK refuses most USPS numbers: on 2026-12-28 it showed 2 of the 12 we tried and refused the other 10, also when asked again. The earlier texts called 17TRACK dependable for USPS, which was wrong.
+- For a USPS number you now get the link to USPS's own free tracking page with the number filled in, at no cost. Claude tries 17TRACK only if you ask for it.
+- The multi-carrier tracker is used only for FedEx International Connect numbers (`KOT…`, `PRO…`). It no longer gets USPS numbers.
+- Finding USPS post offices with `find-shipping-location` works as before.
+
 ## 1.3.6 (2026-12-28)
 
 - The README and every skill now say who is paid: the author of this plugin publishes the paid Actors on Apify and is paid for every run.
