@@ -7,6 +7,8 @@ description: Triage delivery problems and draft customer or carrier messages. Us
 
 If the shipment has not been tracked in this conversation yet, run the `track-package` skill first so the triage is based on the carrier's current data, not on assumptions.
 
+The paid Actors behind this skill are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 ## 1. Classify the problem
 
 | Situation | Signals | Typical cause |

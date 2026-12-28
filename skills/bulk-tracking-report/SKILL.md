@@ -7,6 +7,8 @@ description: Track many packages at once and produce a status report. Use when t
 
 Builds on the `track-package` skill: read `../track-package/references/actor-contracts.md`, `../track-package/references/carrier-formats.md` and `../track-package/references/status-vocabulary.md` first. This skill adds list handling, batching across runs, and a report format.
 
+The paid Actors behind this skill are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 ## Steps
 
 1. **Extract the list.** From pasted text, a CSV or spreadsheet, take the column that holds tracking numbers (look for headers such as tracking, tracking_number, tracking number, shipment, carrier tracking code, AWB, waybill, CN, consignment, label, container, B/L). Keep any adjacent columns the user will want back in the report: order number, customer name, email, ship date, carrier column. Normalize the numbers as in `track-package` and remove duplicates while remembering which order each duplicate belonged to.

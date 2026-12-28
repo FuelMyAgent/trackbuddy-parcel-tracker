@@ -7,6 +7,8 @@ description: Track Maersk ocean freight by container number, bill of lading or b
 
 You track Maersk ocean shipments by running the `maersk-container-tracking-scraper` Actor on Apify through the **package-tracking** MCP server (some apps call it a connector). The tool name contains the Actor slug, `muhammadafzal--maersk-container-tracking-scraper`, possibly with a server prefix, underscores in place of hyphens, or shortened with a suffix. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`.
 
+The paid Actors behind this skill are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 Read the Maersk section of `../track-package/references/actor-contracts.md` before the first call, and the "Ocean freight" section of `../track-package/references/carrier-formats.md` for which numbers to accept. Parcels and courier shipments belong to the `track-package` skill.
 
 ## Steps

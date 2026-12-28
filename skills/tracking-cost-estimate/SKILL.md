@@ -7,6 +7,8 @@ description: Estimate how much a package-tracking batch will cost on Apify befor
 
 Prices are in `../track-package/references/actor-contracts.md` (FREE-tier Apify Store prices, verified 2026-12-24). Use that file as the single source; do not quote other numbers.
 
+The paid Actors priced here are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 ## How billing works (explain in two or three sentences when asked)
 
 The plugin is free. Each tracking Actor is a pay-per-event Actor on Apify Store, billed to the user's own Apify account: one event per record delivered to the dataset, plus a small start event per run. Numbers that are not found, blocked or invalid are not charged as records (the Amazon Actor still lists them, as free rows). Free Apify accounts include monthly usage credit; paid plans pay less per record, down to the GOLD prices listed in the contract file (15 to 27 percent lower), except 17TRACK, which costs the same on every plan.

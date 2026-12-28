@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.6 (2026-12-28)
+
+- The README and every skill now say who is paid: the author of this plugin publishes the paid Actors on Apify and is paid for every run.
+- Hermes Agent: the README installs the plugin by its catalog name, which gives you the version reviewed for the Hermes catalog.
+
 ## 1.3.5 (2026-12-24)
 
 - FedEx numbers now go to 17TRACK. FedEx refuses almost every automated lookup on its own tracking page at the moment, so the FedEx tracker found nothing and still cost its USD 0.005 start fee. On 2026-12-24 it answered 1 lookup out of 13, and 17TRACK returned a real delivered FedEx parcel in 6 lookups out of 6.

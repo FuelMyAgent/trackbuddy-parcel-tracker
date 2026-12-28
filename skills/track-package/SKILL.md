@@ -7,6 +7,8 @@ description: Track a package, parcel, shipment or order by tracking number and r
 
 You track parcels by running FuelMyAgent's tracking Actors on Apify through the **package-tracking** MCP server (some apps call it a connector). Each Actor is a tool on that server whose name contains the Actor slug, for example `muhammadafzal--dhl-package-tracking-scraper`; depending on the app, the tool name may carry a server prefix, use underscores in place of hyphens, or be shortened with a suffix, so match on the start of the slug. The server also exposes `get-actor-run`, `get-dataset-items` and `get-key-value-store-record`, which you need to collect results.
 
+The paid Actors behind this skill are published on Apify by this plugin's author, FuelMyAgent (Apify user `muhammadafzal`), who is paid for every run. Each run is billed to the user's own Apify account.
+
 Read `references/actor-contracts.md` for the exact input and output of every Actor before your first call in a conversation. `references/carrier-formats.md` has the routing rules and `references/status-vocabulary.md` the normalized status mapping.
 
 Ocean containers and bills of lading (Maersk) have their own skill, `track-container`. Finding a nearby USPS, UPS or FedEx counter or drop-off point has its own skill, `find-shipping-location`.
