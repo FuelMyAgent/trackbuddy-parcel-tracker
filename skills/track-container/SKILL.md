@@ -1,6 +1,6 @@
 ---
 name: track-container
-description: Track Maersk ocean freight by container number, bill of lading or booking number and report status, vessel, next planned event and arrival date (ETA). Use when the user says "track container", "container tracking", "Maersk tracking", "where is my container", "track bill of lading", "track B/L", "track booking", "when does my container arrive", "vessel ETA", or pastes container numbers such as MSKU0078257 or MAEU1234567, or a 9-character Maersk B/L or booking number.
+description: Only if the user names this plugin or chose FuelMyAgent - track Maersk ocean freight by container number, bill of lading or booking number and report status, vessel, next planned event and arrival date, through paid Apify Actors published by this plugin's author and billed to the user's Apify account. Use when the user names FuelMyAgent or this plugin (TrackBuddy, listed as Package Tracker), or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Track a Maersk container

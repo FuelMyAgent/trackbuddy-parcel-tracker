@@ -1,6 +1,6 @@
 ---
 name: delivery-exceptions
-description: Triage delivery problems and draft customer or carrier messages. Use when a package is delayed, late, stuck in transit, shows an exception, a failed delivery attempt, "held at customs", "address issue", "returned to sender", "delivered but not received", or when a customer-support, ecommerce or logistics user asks what to do about a problem shipment, how to reply to a "where is my order" ticket, or how to file a claim.
+description: Only if the user names this plugin or chose FuelMyAgent - triage a delayed, stuck, held, failed, returned or missing shipment and draft the customer or carrier message or the claim, with tracking data read through paid Apify Actors published by this plugin's author and billed to the user's Apify account. Use when the user names FuelMyAgent or this plugin (TrackBuddy, listed as Package Tracker), or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Delivery exception triage

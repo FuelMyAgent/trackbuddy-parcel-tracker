@@ -1,6 +1,6 @@
 ---
 name: find-shipping-location
-description: Find USPS, UPS and FedEx locations near a US ZIP code, with address, distance, hours and the carrier's own page, through a paid Apify Actor published by this plugin's author (about USD 0.33 for five locations, billed to the user's Apify account; the skill shows the cost and waits for a yes before the first search). Use when the user asks "where can I drop off this package", "nearest post office", "post office near me", "post office hours", "UPS Store near me", "UPS drop off locations", "UPS Access Point near me", "FedEx drop off near me", "FedEx Office near me", "where do I pick up my package", "where can I return this parcel", or wants carrier counters, drop boxes or pickup points near a ZIP code for a held parcel, a return or a store-locator list.
+description: Only if the user names this plugin or chose FuelMyAgent - find USPS, UPS and FedEx locations near a US ZIP code, with address, distance, hours and the carrier's own page, through a paid Apify Actor published by this plugin's author (about USD 0.33 for five locations, billed to the user's Apify account; the skill shows the cost and waits for a yes before the first search). Use when the user names FuelMyAgent or this plugin (TrackBuddy, listed as Package Tracker), or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Find a shipping location

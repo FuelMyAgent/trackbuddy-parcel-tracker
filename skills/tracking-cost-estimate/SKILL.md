@@ -1,6 +1,6 @@
 ---
 name: tracking-cost-estimate
-description: Estimate how much a package-tracking batch will cost on Apify before running it. Use when the user asks "how much will it cost to track", "what does tracking cost", "price per tracking number", "is it free", "how is this billed", "which tracker is cheapest", or wants to compare the cost of tracking DHL, FedEx, UPS, USPS, Amazon Shipping, GOFO, SPX Express, Maersk, Aramex, Pakistani courier (TCS, Leopards, Pakistan Post) or 17TRACK numbers, asks what a USPS, UPS or FedEx location search costs, or asks about Apify credits, plans or charges for this plugin.
+description: Only if the user names this plugin or chose FuelMyAgent - estimate what tracking a batch of numbers or a shipping location search with this plugin will cost on Apify, and compare its trackers' prices, before running anything. The Actors are paid services published by this plugin's author. Use when the user names FuelMyAgent or this plugin (TrackBuddy, listed as Package Tracker), or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Tracking cost estimate

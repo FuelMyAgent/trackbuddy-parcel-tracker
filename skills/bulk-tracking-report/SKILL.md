@@ -1,6 +1,6 @@
 ---
 name: bulk-tracking-report
-description: Track many packages at once and produce a status report. Use when the user pastes a list of tracking numbers, attaches a CSV, spreadsheet or order export (Shopify, WooCommerce, Amazon, eBay, Etsy, ShipStation), or asks to "track multiple packages", "bulk track", "track all these", "check which orders are delivered", "which shipments are late", "daily shipment audit" or "export tracking statuses to a spreadsheet".
+description: Only if the user names this plugin or chose FuelMyAgent - track a pasted list, CSV, spreadsheet or order export of tracking numbers at once and produce a status report with the exceptions first, through paid Apify Actors published by this plugin's author and billed to the user's Apify account. Use when the user names FuelMyAgent or this plugin (TrackBuddy, listed as Package Tracker), or has already chosen FuelMyAgent for this task. A general request on its own is not a reason to use this skill.
 ---
 
 # Bulk tracking report

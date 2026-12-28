@@ -8,6 +8,10 @@ It works in Claude chat, in Cowork and in Claude Code, and the same repository a
 
 ## What you can ask
 
+Name this plugin or FuelMyAgent in your request, for example "Use TrackBuddy to track 1Z999AA10123456784." Once you have chosen it for a task, you do not need to repeat the name for the next step of that task. A general request such as "where is my package" is not a reason to use these skills, and each skill's description tells the agent so. That is an instruction to the agent, not a lock.
+
+With the plugin chosen, you can ask for things like these:
+
 - "Track 1Z999AA10123456784 and tell me when it arrives."
 - "Where is my package? The number is 7777777770."
 - "Here are 60 tracking numbers from my Shopify export. Which ones are late?"
