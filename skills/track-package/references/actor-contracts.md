@@ -1,6 +1,6 @@
 # Actor contracts
 
-Verified against the live Actors on 2026-12-11, prices again on 2026-12-24. Prices are Apify Store pay-per-event prices on the FREE tier; paid Apify plans pay less, down to the GOLD price shown with each Actor (15 to 27 percent lower), except 17TRACK, which costs the same on every plan. Only charged records are billed; every run also charges one start event per started GB of memory.
+Verified against the live Actors on 2026-12-11, prices again on 2026-12-24, the multi-carrier section and the USPS facts on 2026-12-28. Prices are Apify Store pay-per-event prices on the FREE tier; paid Apify plans pay less, down to the GOLD price shown with each Actor (15 to 27 percent lower), except 17TRACK, which costs the same on every plan. Only charged records are billed; every run also charges one start event per started GB of memory.
 
 All Actors belong to Apify user `muhammadafzal`. On the package-tracking MCP server, the tool name is the Actor ID with `/` replaced by `--`, for example `muhammadafzal--dhl-package-tracking-scraper`. Some apps add a server prefix, turn hyphens into underscores, or shorten a long name and add a suffix; match on the start of the Actor slug. Each tool returns the run (`runId`, `status`, `storages.datasets.default.id`, `storages.keyValueStores.default.id`), not the rows. If a tool response already includes dataset items, use them; otherwise fetch them with `get-dataset-items`.
 
@@ -13,8 +13,8 @@ Run options (`memory`, `timeout`, `maxTotalChargeUsd`) go in the tool's `callOpt
 | `dhl-package-tracking-scraper` | DHL Express, Parcel, eCommerce | 10 | USD 0.020 | USD 0.00005 | `SUMMARY` |
 | `fedex-package-tracking-scraper` | FedEx's own page; refused by FedEx at the moment, do not use by default | 30 | USD 0.020 | USD 0.005 | `SUMMARY` |
 | `ups-package-tracking-scraper` | UPS | 25 | USD 0.030 | USD 0.005 | `OUTPUT` |
-| `17track-package-tracking-scraper` | FedEx, USPS and 1,000+ postal and cross-border carriers | 10 | USD 0.012 | USD 0.005 | `OUTPUT` |
-| `multi-carrier-package-tracking` | FedEx International Connect, USPS (best effort), UPS status only | 25 | USD 0.040 | USD 0.005 | `OUTPUT` |
+| `17track-package-tracking-scraper` | FedEx and 1,000+ postal and cross-border carriers; refuses most USPS numbers | 10 | USD 0.012 | USD 0.005 | `OUTPUT` |
+| `multi-carrier-package-tracking` | FedEx International Connect; UPS status only | 25 | USD 0.040 | USD 0.005 | `OUTPUT` |
 | `amazon-shipping-tracking-scraper` | Amazon Shipping and Multi-Channel Fulfillment (TBA, UK and more) | 200 | USD 0.015 | USD 0.005 | `OUTPUT` |
 | `gofo-package-tracking-scraper` | GOFO and GOFO Express (GOFO bought Cirro's parcel business) | 1,000 | USD 0.010 | USD 0.005 | `OUTPUT` |
 | `spx-express-package-tracking-scraper` | SPX Express (Shopee Express) in PH, MY, ID, VN, SG, BR | 500 | USD 0.005 | USD 0.005 | `OUTPUT` |
@@ -127,9 +127,9 @@ Input:
 
 Dataset row (camelCase): `trackingNumber`, `displayTrackingNumber`, `carrierIds[]`, `carriers[]`, `status` (text), `subStatus`, `statusDescription`, `statusCategory` (`not_found` | `info_received` | `in_transit` | `pickup` | `out_for_delivery` | `undelivered` | `delivered` | `alert` | `expired` | `unknown`), `daysInTransit`, `originCountry`, `destinationCountry`, `estimatedDelivery`, `latestEvent` (`{timestamp, description, location, carrier}`), `events[]` (same shape), `sourceUrl`, `retrievedAt`, `isDemoData`, `raw`.
 
-Key-value record `OUTPUT`: `outcome` (`DATA` | `DEMO` | `EMPTY` | `PENDING` | `BLOCKED` | `FAILED` | `REJECTED` | `LIMIT_REACHED`), `requested`, `attempted`, `delivered`, `empty`, `pending`, `blocked`, `failed`, `skipped`, `invalidInput`, `stopReason` (`completed` | `invalid_input` | `item_limit` | `charge_limit` | `runtime_limit` | `source_failure` | `free_plan_limit` | `execution_error`), `warnings[]` of `{trackingNumber (masked), category (invalid_input | empty | blocked | failed), message}`. The run ends FAILED when the outcome is BLOCKED or FAILED; still read OUTPUT.
+Key-value record `OUTPUT`: `outcome` (`DATA` | `DEMO` | `EMPTY` | `PENDING` | `BLOCKED` | `FAILED` | `REJECTED` | `LIMIT_REACHED`), `requested`, `attempted`, `delivered`, `empty`, `pending`, `blocked`, `failed`, `skipped`, `invalidInput`, `stopReason` (`completed` | `invalid_input` | `item_limit` | `charge_limit` | `runtime_limit` | `source_failure` | `free_plan_limit` | `execution_error`), `warnings[]` of `{trackingNumber (masked), category, message}` with a category such as `not_found`, `invalid_input`, `carrier_unresolved`, `carrier_restricted` or `failed`. The run ends FAILED when the outcome is BLOCKED or FAILED; still read OUTPUT.
 
-Behaviour: the first blocked or failed number stops the batch and the remaining numbers are `skipped` (not charged). Rerun skipped numbers in a new run. A number 17TRACK was still collecting carrier data for when the work budget ended is reported as pending and not charged; rerun it a few minutes later. Public demo number `7777777770` returns a labelled demo record.
+Behaviour: a block, or the second failed number, stops the batch and the remaining numbers are `skipped` (not charged). Rerun skipped numbers in a new run. A number of a carrier that 17TRACK does not show on its public page, which is most USPS numbers, is reported as `carrier_restricted`, counted in `empty` and not charged; it does not stop the batch, and asking again seldom helps. A number 17TRACK was still collecting carrier data for when the work budget ended is reported as pending and not charged; rerun it a few minutes later. Public demo number `7777777770` returns a labelled demo record.
 
 Data-quality rule: `latestEvent` and `statusDescription` are reliable. The `events[]` list can arrive with the timestamp and description concatenated into one string (for example a `timestamp` of `2022-03-25 19:57CHINA,WUHAN, Processed…`). Only display `events[]` when every `timestamp` parses as a date on its own; otherwise show `latestEvent` and say the full history is available on the 17TRACK page at `sourceUrl`. Do not quote `daysInTransit` when `events[]` holds a single entry: it counts only the scans 17TRACK still has.
 
@@ -139,9 +139,9 @@ Data-quality rule: `latestEvent` and `statusDescription` are reliable. The `even
 
 Price: USD 0.040 per record (GOLD 0.032), start USD 0.005. Max 25 numbers per run. Default run timeout 10 minutes; numbers not reached are counted in `notChecked`.
 
-What each carrier returns (coverage as of 2026-12-11):
-- **FedEx International Connect** (`KOT…`/`PRO…`): full shipment history; each event carries a timestamp and a status, without description or location. This is the only Actor that tracks these numbers.
-- **USPS**: best effort, read from USPS's own tracking page with the scan history. USPS holds some automated lookups, especially several in a row; after two USPS numbers in a row get no answer, the rest of that run's USPS numbers are reported `BLOCKED` at once. Not charged when blocked or failed. Send at most 3 USPS numbers per run.
+What each carrier returns (coverage as of 2026-12-28):
+- **FedEx International Connect** (`KOT…`/`PRO…`): full shipment history; each event carries a timestamp and a status, seldom a location, and no description. This is the only Actor that tracks these numbers.
+- **USPS**: not available. USPS turns the lookups away, so a USPS number ends `BLOCKED` and is not charged. Send no USPS numbers here.
 - **UPS**: status only (status, ship date, service, destination). `events[]` is empty and `lastEvent` is usually null, and a UPS page can take up to about 3 minutes here. The UPS Actor returns the dated scan history for less, so use that for UPS.
 - **Standard FedEx** (12 or 15 digits): reported `BLOCKED` without a lookup. Use 17TRACK with `carrier: 100003`.
 
@@ -154,8 +154,8 @@ Input:
   "requestTimeoutSecs": 45
 }
 ```
-- `carrier`: `auto` | `USPS` | `UPS` | `FedEx`. Give the carrier explicitly; `auto` rejects unrecognized formats as `ambiguous_carrier`.
-- `requestTimeoutSecs`: 20 to 90, per USPS or FedEx International Connect page.
+- `carrier`: `auto` | `UPS` | `FedEx`. Give the carrier explicitly; `auto` rejects unrecognized formats as `ambiguous_carrier`.
+- `requestTimeoutSecs`: 20 to 90, per FedEx International Connect page.
 
 Dataset row (camelCase): `trackingNumber`, `carrier`, `status` (same enum as the UPS Actor), `statusText`, `terminal`, `delivered`, `delayed`, `estimatedDelivery`, `actualDelivery` (carrier free text such as `Tuesday, 10/21 at 2:41 P.M.`), `shippedDate` (the carrier's shipped or billed date, or null), `service`, `origin` and `destination` (`{city, stateOrProvince, postalCode, country}` or null), `lastEvent` (`{timestamp, status, description, location}`), `events[]` (same shape, carrier order), `sourceUrl`, `scrapedAt`.
 
@@ -365,6 +365,6 @@ Behaviour: USPS rows carry weekly hours per service (lobby, retail window, last 
 
 cost = runs × start fee + charged records × per-record price.
 
-Examples on the FREE tier: 1 UPS number ≈ USD 0.035; 10 DHL numbers ≈ USD 0.20; 30 FedEx numbers via 17TRACK ≈ USD 0.375 (3 runs); 25 UPS numbers ≈ USD 0.755; 10 17TRACK numbers ≈ USD 0.125; 100 Amazon Shipping packages ≈ USD 1.505; 500 GOFO shipments ≈ USD 5.005; 500 SPX parcels ≈ USD 2.505; 20 Maersk containers ≈ USD 0.165; 200 Aramex shipments ≈ USD 2.005; 300 Pakistani courier parcels ≈ USD 0.905; 10 shipping locations ≈ USD 0.66; 100 mixed numbers (40 FedEx and 10 USPS via 17TRACK, 30 UPS, 20 DHL) ≈ USD 0.50 + 0.125 + 0.91 + 0.40 ≈ USD 1.94.
+Examples on the FREE tier: 1 UPS number ≈ USD 0.035; 10 DHL numbers ≈ USD 0.20; 30 FedEx numbers via 17TRACK ≈ USD 0.375 (3 runs); 25 UPS numbers ≈ USD 0.755; 10 17TRACK numbers ≈ USD 0.125; 100 Amazon Shipping packages ≈ USD 1.505; 500 GOFO shipments ≈ USD 5.005; 500 SPX parcels ≈ USD 2.505; 20 Maersk containers ≈ USD 0.165; 200 Aramex shipments ≈ USD 2.005; 300 Pakistani courier parcels ≈ USD 0.905; 10 shipping locations ≈ USD 0.66; 100 mixed numbers (40 FedEx and 10 China Post via 17TRACK, 30 UPS, 20 DHL) ≈ USD 0.50 + 0.125 + 0.91 + 0.40 ≈ USD 1.94.
 
 Quote costs as "about", because not-found numbers are not charged and the user's Apify plan tier may be discounted. Always compute the figure from the prices in this file. A run response can include usage or cost fields (for example `usageTotalUsd`); those are Apify's internal platform usage and are far lower than the billed price, so never report them as the cost.

@@ -7,7 +7,7 @@ Two importable n8n workflows that run the same Apify Actors as this plugin. Buil
 | `track-package-form.json` | A public form takes one tracking number and shows the carrier, status and latest scan on the form's end page | n8n Form | Apify |
 | `bulk-tracking-google-sheets.json` | Every morning reads tracking numbers from a Google Sheet, checks them 10 at a time, writes each status back and emails a digest of delivery exceptions | Schedule, daily 08:00 | Apify, Google Sheets, Gmail |
 
-Both use the Actor `muhammadafzal/17track-package-tracking-scraper` (USPS and 1,000+ postal and cross-border carriers).
+Both use the Actor `muhammadafzal/17track-package-tracking-scraper` (1,000+ postal and cross-border carriers; it refuses most USPS numbers).
 
 ## Import
 

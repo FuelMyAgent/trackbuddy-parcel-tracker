@@ -1,7 +1,7 @@
 {
   "name": "trackbuddy-parcel-tracker",
-  "version": "1.3.6",
-  "description": "Track packages from your AI agent: DHL, UPS, Aramex, Amazon Shipping, GOFO, SPX, Pakistani couriers (TCS, Leopards) and 1,000+ carriers via 17TRACK (FedEx, USPS, China Post, YunExpress, Royal Mail), plus Maersk containers. Paste tracking numbers, get status, ETA and scan history. Pay per record on your Apify account, no carrier API keys.",
+  "version": "1.3.7",
+  "description": "Track packages from your AI agent: DHL, UPS, Aramex, Amazon Shipping, GOFO, SPX, Pakistani couriers (TCS, Leopards) and 1,000+ carriers via 17TRACK (FedEx, China Post, YunExpress, Royal Mail), plus Maersk containers. Paste tracking numbers, get status, ETA and scan history. Pay per record on your Apify account, no carrier API keys.",
   "author": {
     "name": "FuelMyAgent",
     "email": "info@fuelmyagent.com",
@@ -17,7 +17,6 @@
     "dhl tracking",
     "fedex tracking",
     "ups tracking",
-    "usps tracking",
     "17track",
     "amazon shipping tracking",
     "shipment tracking",

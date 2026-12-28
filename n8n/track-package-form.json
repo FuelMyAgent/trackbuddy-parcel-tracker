@@ -12,7 +12,7 @@
       ],
       "parameters": {
         "formTitle": "Track a package",
-        "formDescription": "Enter a tracking number from USPS or any of 1,000+ postal and cross-border carriers. The lookup takes up to a minute.",
+        "formDescription": "Enter a tracking number from any of 1,000+ postal and cross-border carriers. Most USPS numbers cannot be looked up here. The lookup takes up to a minute.",
         "formFields": {
           "values": [
             {

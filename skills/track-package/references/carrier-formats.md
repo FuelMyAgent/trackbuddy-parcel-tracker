@@ -16,9 +16,9 @@ Normalize first: trim, remove inner spaces and hyphens, uppercase. Then test the
 | 10 | `^\d{12}$` | FedEx (default) or UPS InfoNotice | 17track-package-tracking-scraper (`carrier: 100003`) | if the user says "InfoNotice" or "UPS", use the UPS Actor |
 | 11 | `^\d{15}$` | FedEx | 17track-package-tracking-scraper (`carrier: 100003`) | |
 | 12 | `^96\d{18,20}$` | FedEx SmartPost / Ground Economy | 17track-package-tracking-scraper (`carrier: 100003`) | 20 or 22 digits starting 96 |
-| 13 | `^(92\|93\|94\|95\|82)\d{18,22}$` | USPS (also UPS Mail Innovations, DHL eCommerce last mile) | 17track-package-tracking-scraper (`carrier: 0`) | fallback: multi-carrier with `carrier: "USPS"`, see below |
-| 14 | `^[A-Z]{2}\d{9}US$` | USPS international | 17track-package-tracking-scraper | |
-| 15 | `^\d{26}$` | USPS | 17track-package-tracking-scraper | |
+| 13 | `^(92\|93\|94\|95\|82)\d{18,22}$` | USPS (also UPS Mail Innovations, DHL eCommerce last mile) | none by default | see "USPS: no dependable tracker" below |
+| 14 | `^[A-Z]{2}\d{9}US$` | USPS international | none by default | as rule 13 |
+| 15 | `^\d{26}$` | USPS | none by default | as rule 13 |
 | 16 | `^\d{10}$` | DHL Express waybill (default) or Aramex | dhl-package-tracking-scraper | Aramex shipment numbers are often 10 digits too; use the Aramex Actor when the user names Aramex. 17TRACK's public demo number 7777777770 is also 10 digits; DHL's demo is the same number |
 | 17 | `^(JD\|JJD)\d{14,20}$` or `^GM\d{16,20}$` or `^\d{20}$` starting with `00340434` | DHL eCommerce / DHL Paket / DHL Parcel | dhl-package-tracking-scraper | |
 | 18 | `^[A-Z]{2}\d{9}[A-Z]{2}$` | Universal postal (China Post `…CN`, Royal Mail `…GB`, Deutsche Post `…DE`, Correos `…ES`, Japan Post `…JP`, and others) | 17track-package-tracking-scraper | includes `R…CN`, `L…CN`, `C…CN` registered and ePacket |
@@ -31,7 +31,7 @@ Normalize first: trim, remove inner spaces and hyphens, uppercase. Then test the
 | 25 | `^M[PSX]\d{10}$` | Aramex Australia (`MP` parcel, `MS` satchel) or Aramex New Zealand (`MX`), formerly Fastway | aramex-australia-nz-tracking-scraper (`country: "auto"`) | a label with no scans is not charged |
 | 26 | anything else, 4 to 80 alphanumerics | unknown | 17track-package-tracking-scraper (`carrier: 0`, auto-detect) | an 11-digit number may be an Aramex shipment: use the Aramex Actor when the user names Aramex, otherwise let 17TRACK detect it. If 17TRACK reports "cannot auto-detect", ask the user for the carrier and rerun with its 17TRACK carrier code |
 
-When the user explicitly names the carrier, route to that carrier's Actor even if the format does not match, except for FedEx: standard FedEx goes to 17TRACK with `carrier: 100003`, never to multi-carrier, and `KOT…` and `PRO…` numbers go to multi-carrier only. Words that name a carrier: "Amazon", "TBA", "MCF" → Amazon Shipping; "GOFO", "Cirro" → GOFO; "SPX", "Shopee", "Shopee Express" → SPX Express; "Maersk", "container", "bill of lading", "B/L", "booking" → Maersk; "Aramex", "AWB" with Aramex → Aramex; "Fastway", "Aramex Australia", "Aramex New Zealand", or Aramex with an Australian or New Zealand address → Aramex Australia and New Zealand; "TCS", "Leopards", "M&P", "Trax", "Blue-Ex", "PostEx", "Call Courier", "Pakistan Post", "DEX", "Daraz", "Speedaf", or a "CN" (consignment number) from a Pakistani shop → Pakistan couriers.
+When the user explicitly names the carrier, route to that carrier's Actor even if the format does not match, except for FedEx and USPS. USPS numbers get no run by default (see below). Standard FedEx goes to 17TRACK with `carrier: 100003`, never to multi-carrier, and `KOT…` and `PRO…` numbers go to multi-carrier only. Words that name a carrier: "Amazon", "TBA", "MCF" → Amazon Shipping; "GOFO", "Cirro" → GOFO; "SPX", "Shopee", "Shopee Express" → SPX Express; "Maersk", "container", "bill of lading", "B/L", "booking" → Maersk; "Aramex", "AWB" with Aramex → Aramex; "Fastway", "Aramex Australia", "Aramex New Zealand", or Aramex with an Australian or New Zealand address → Aramex Australia and New Zealand; "TCS", "Leopards", "M&P", "Trax", "Blue-Ex", "PostEx", "Call Courier", "Pakistan Post", "DEX", "Daraz", "Speedaf", or a "CN" (consignment number) from a Pakistani shop → Pakistan couriers.
 
 ## Ocean freight (Maersk)
 
@@ -54,12 +54,17 @@ A container number with a non-Maersk prefix and no mention of Maersk (rule 23): 
 
 17TRACK gives the FedEx status, the time and place of the last scan, and the origin and destination country. It does not give the FedEx service name, the ship date or the cities the parcel left from and goes to. For an older parcel the scan list can hold only the last scan. Say so when the user asks for the full FedEx history.
 
-## USPS: which Actor
+## USPS: no dependable tracker
 
-| Situation | Actor | Why |
-|---|---|---|
-| default for USPS numbers | 17track-package-tracking-scraper | dependable, USD 0.012 |
-| 17TRACK blocked the number, or its event list is garbled and the user wants the full scan history | multi-carrier-package-tracking with `carrier: "USPS"`, at most 3 numbers per run | reads USPS's own page with the scan history (USD 0.040), but USPS holds some automated lookups; blocked numbers are free |
+USPS turns automated lookups away: on 28 December 2026 it refused every lookup we tried on its own tracking page. 17TRACK limits USPS as well: that day it showed 2 of the 12 USPS numbers we tried and refused the other 10, also when asked again.
+
+| Situation | What to do |
+|---|---|
+| default for USPS numbers | no run. Show the number as "not attempted" and give USPS's own free page: `https://tools.usps.com/go/TrackConfirmAction?tLabels=<number>` |
+| the user wants a try anyway, after hearing that most are refused | 17track-package-tracking-scraper with `carrier: 0`, up to 10 USPS numbers in a run of their own, once. The run costs the USD 0.005 start fee, each number it shows USD 0.012, and a refused number nothing more |
+| a list with other carriers in it | track the others as usual and keep the USPS numbers in the answer with their links |
+
+Do not ask 17TRACK again for a number it has refused, and never send USPS numbers to multi-carrier: it reports them as blocked.
 
 ## UPS: one Actor
 

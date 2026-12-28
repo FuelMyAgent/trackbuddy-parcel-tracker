@@ -1,6 +1,6 @@
-# Package Tracker: DHL, FedEx, UPS, USPS & 17TRACK inside Claude
+# Package Tracker: DHL, FedEx, UPS & 17TRACK inside Claude
 
-Track packages without leaving Claude. Paste one tracking number or a whole list, and the plugin returns the current status, estimated delivery, last scan and full checkpoint history for **DHL, UPS, Aramex, Amazon Shipping, GOFO, SPX Express, ten Pakistani couriers (TCS, Leopards, M&P and others) and more than 1,000 other carriers through 17TRACK** (FedEx, USPS, China Post, YunExpress, Cainiao, 4PX, Yanwen, Royal Mail, Australia Post and others). It also tracks **Maersk ocean containers** by container, bill of lading or booking number, and finds **USPS, UPS and FedEx locations** near a US ZIP code.
+Track packages without leaving Claude. Paste one tracking number or a whole list, and the plugin returns the current status, estimated delivery, last scan and full checkpoint history for **DHL, UPS, Aramex, Amazon Shipping, GOFO, SPX Express, ten Pakistani couriers (TCS, Leopards, M&P and others) and more than 1,000 other carriers through 17TRACK** (FedEx, China Post, YunExpress, Cainiao, 4PX, Yanwen, Royal Mail, Australia Post and others). It also tracks **Maersk ocean containers** by container, bill of lading or booking number, and finds **USPS, UPS and FedEx locations** near a US ZIP code.
 
 It works in Claude chat, in Cowork and in Claude Code, and the same repository also installs as a native plugin in OpenAI Codex, Gemini CLI, GitHub Copilot, Grok, Cursor, Hermes Agent and OpenCode, with the skills usable in many more agents (see [Other AI agents](#other-ai-agents-codex-gemini-cli-copilot-and-more)). There are no carrier developer accounts to apply for and no API keys to paste. Lookups run as pay-per-record Apify Actors on your own Apify account, and you are only charged for records that come back with data.
 
@@ -36,7 +36,7 @@ Claude detects the carrier from the number format, picks the right tracker, wait
 | DHL Express, DHL Parcel, DHL eCommerce, DHL Global Forwarding | DHL Package Tracking Scraper | 10 | status, product, ETA, origin, destination, current location, full checkpoint list |
 | FedEx numbers of 12 or 15 digits, or starting with 96 | 17TRACK Package Tracking Scraper | 10 | status, time and place of the last scan, origin and destination country, and the earlier scans 17TRACK has |
 | UPS (1Z numbers, InfoNotice) | UPS Package Tracking Scraper | 25 | status, ship date, service, destination, estimated delivery, dated scan history, delivered-to and received-by |
-| FedEx International Connect (`KOT…`, `PRO…`), USPS direct from usps.com as a fallback | Multi-Carrier Package Tracking | 25 | normalized status, origin, destination, scan events |
+| FedEx International Connect (`KOT…`, `PRO…`) | Multi-Carrier Package Tracking | 25 | normalized status, service, destination country, delivery time, dated scan events |
 | Amazon Shipping and Amazon Multi-Channel Fulfillment (TBA, TBC, TBM, UK numbers) | Amazon Shipping Tracking Scraper | 200 | status, expected and actual delivery time, shipper, last-mile carrier, last location, scan history (45 days) |
 | GOFO and GOFO Express (GOFO bought Cirro's parcel business) | GOFO Tracking Scraper | 1,000 | status, delivery time, estimated delivery, transit days, last scan, full scan history |
 | SPX Express / Shopee Express (Philippines, Malaysia, Indonesia, Vietnam, Singapore, Brazil) | SPX Tracking Scraper | 500 | status, delivery time, transit days, failed-attempt count and reason, hub events in English |
@@ -44,11 +44,11 @@ Claude detects the carrier from the number format, picks the right tracker, wait
 | Aramex shipments (AWB numbers) outside Australia and New Zealand | Aramex Tracking Scraper | 1,000 | status, delivery time, last scan, origin and destination, pieces and weight, full scan history |
 | Aramex Australia and Aramex New Zealand labels (formerly Fastway) | Aramex Australia & NZ Tracking Scraper | 1,000 | status, delivery time, depots, Aramex's delivery estimate, calling cards, full scan history |
 | TCS, Leopards, M&P, Trax, Blue-Ex, PostEx, Call Courier, Pakistan Post, DEX (Daraz), Speedaf | Pakistan Courier Tracking | 500 | courier, status, delivery time, origin and destination, scan history in Pakistan time |
-| USPS, China Post, YunExpress, Cainiao, 4PX, Yanwen, Royal Mail, La Poste, Correos, PostNL, Australia Post, Canada Post, Japan Post, J&T and 1,000+ more | 17TRACK Package Tracking Scraper | 10 | status, lifecycle category, carriers on the route, origin and destination country, ETA, checkpoints, in 9 languages |
+| China Post, YunExpress, Cainiao, 4PX, Yanwen, Royal Mail, La Poste, Correos, PostNL, Australia Post, Canada Post, Japan Post, J&T and 1,000+ more | 17TRACK Package Tracking Scraper | 10 | status, lifecycle category, carriers on the route, origin and destination country, ETA, checkpoints, in 9 languages |
 
 The plugin also includes a location finder: Shipping Location Finder lists USPS, UPS and FedEx counters and drop-off points near a five-digit US ZIP code, with address, distance, hours and the carrier's page (up to 200 locations per search).
 
-Not supported: FedEx door tags (open those on fedex.com), orders bought on Amazon itself (Amazon shows those only in Your Orders after sign-in; the Amazon tracker covers Amazon Shipping and Multi-Channel Fulfillment parcels sent by other stores), SPX Thailand and Taiwan, Daewoo FastEx and other Pakistani couriers not listed above, carrier locations outside the United States, ocean carriers other than Maersk, proof-of-delivery images and signatures, label creation, rates, pickups and claims.
+Not supported: USPS tracking numbers (USPS turns automated lookups away; see [the question on USPS](#frequently-asked-questions)), FedEx door tags (open those on fedex.com), orders bought on Amazon itself (Amazon shows those only in Your Orders after sign-in; the Amazon tracker covers Amazon Shipping and Multi-Channel Fulfillment parcels sent by other stores), SPX Thailand and Taiwan, Daewoo FastEx and other Pakistani couriers not listed above, carrier locations outside the United States, ocean carriers other than Maersk, proof-of-delivery images and signatures, label creation, rates, pickups and claims.
 
 ## How to set it up
 
@@ -216,8 +216,8 @@ The plugin itself is free. Each tracked record is billed by Apify on your accoun
 |---|---|---|---|
 | DHL | USD 0.020 | USD 0.00005 | USD 0.20 |
 | UPS | USD 0.030 | USD 0.005 | USD 0.305 |
-| 17TRACK (FedEx, USPS, China Post, YunExpress and others) | USD 0.012 | USD 0.005 | USD 0.125 |
-| Multi-carrier (FedEx International Connect, USPS fallback) | USD 0.040 | USD 0.005 | USD 0.405 |
+| 17TRACK (FedEx, China Post, YunExpress and others) | USD 0.012 | USD 0.005 | USD 0.125 |
+| Multi-carrier (FedEx International Connect) | USD 0.040 | USD 0.005 | USD 0.405 |
 | Amazon Shipping | USD 0.015 | USD 0.005 | USD 0.155 |
 | GOFO | USD 0.010 | USD 0.005 | USD 0.105 |
 | SPX Express | USD 0.005 | USD 0.005 | USD 0.055 |
@@ -247,7 +247,7 @@ Before any batch over 10 numbers, Claude tells you the estimated cost and asks b
 
 **Can I track FedEx?** Yes, through 17TRACK, for USD 0.012 per package. FedEx refuses almost every automated lookup on its own tracking page at the moment, so the plugin does not use the separate FedEx tracker, even though it is still in the connection. We tested both on 24 December 2026: 17TRACK returned a real delivered FedEx parcel in six lookups out of six, and the FedEx tracker answered one lookup out of 13. You get the status, the last scan with time and place, and the origin and destination country, but not the FedEx service name or the ship date. If 17TRACK does not find a number, Claude gives you the link to FedEx's own page.
 
-**Can I track USPS?** Yes, through 17TRACK, which aggregates USPS. If 17TRACK cannot read a number, Claude can retry it on the multi-carrier tracker, which reads USPS's own page on a best-effort basis.
+**Can I track USPS?** Not dependably. USPS turns automated lookups away on its own tracking page, and 17TRACK refuses most USPS numbers: on 28 December 2026 it showed 2 of the 12 we tried. So Claude does not look a USPS number up. It gives you the link to USPS's own free tracking page with the number filled in. If you still want a try on 17TRACK, ask for it: it costs the USD 0.005 start fee, plus USD 0.012 for each number it shows.
 
 **Can I track an Amazon package?** Yes, when it was shipped with Amazon Shipping or Amazon Multi-Channel Fulfillment by another store (TBA numbers in the US, UK numbers in the United Kingdom). Amazon keeps scan history for 45 days. Orders you placed on Amazon itself are only visible in Your Orders, so those come back as not found, at no charge.
 
@@ -284,4 +284,4 @@ Codex and Hermes Agent load the skills and the package-tracking server only; the
 
 Source: https://github.com/FuelMyAgent/trackbuddy-parcel-tracker. Changes in each version: [CHANGELOG.md](CHANGELOG.md). Issues and feature requests: https://github.com/FuelMyAgent/trackbuddy-parcel-tracker/issues. All the Actors are published on Apify Store by this plugin's author, under the `muhammadafzal` account.
 
-Last verified: 2026-12-24 for Actor prices and the FedEx route, and 2026-12-11 for limits and fields, against the live Apify listings. Host apps were last checked on 2026-11-16: live lookups tested in Claude and Hermes Agent 0.23.1; install and loading checked in Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112 and OpenCode 1.18.27; Grok Build's plugin validator passes.
+Last verified: 2026-12-28 for USPS and the multi-carrier tracker, 2026-12-24 for Actor prices and the FedEx route, and 2026-12-11 for the other limits and fields, against the live Apify listings. Host apps were last checked on 2026-11-16: live lookups tested in Claude and Hermes Agent 0.23.1; install and loading checked in Codex 0.167, Gemini CLI 0.68.0, GitHub Copilot CLI 1.0.112 and OpenCode 1.18.27; Grok Build's plugin validator passes.
