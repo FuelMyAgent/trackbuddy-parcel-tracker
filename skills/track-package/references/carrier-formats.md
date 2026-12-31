@@ -1,6 +1,6 @@
 # Carrier detection and routing
 
-Normalize first: trim, remove inner spaces and hyphens, uppercase. Then test the rules in order; the first match wins. "Actor" names the tool to call on the package-tracking MCP server.
+Normalize first: trim, remove inner spaces and hyphens, uppercase. Then test the rules in order; the first match wins. "Actor" is the Actor slug; its full name is `muhammadafzal/<slug>`, and the skill's section "How to start an Actor" says which tool starts it.
 
 | # | Pattern (regex) | Carrier | Actor | Notes |
 |---|---|---|---|---|
